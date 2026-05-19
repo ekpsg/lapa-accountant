@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: lapa-capital-mcp
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MCP_SERVER_SECRET
+        generateValue: true
+      - key: WAVE_API_TOKEN
+        sync: false
+      - key: WAVE_BUSINESS_IDS
+        sync: false
+      - key: GOOGLE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: SHEETS_CAP_TABLE_IDS
+        sync: false
+      - key: SHEETS_FEE_TRACKING_ID
+        sync: false
+      - key: DRIVE_ENTITY_FOLDER_IDS
+        sync: false
+      - key: DRIVE_MGMT_FOLDER_ID
+        sync: false
